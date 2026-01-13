@@ -1,0 +1,46 @@
+package com.ty.Service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import com.ty.Dao.StudentDao;
+import com.ty.Entity.Student;
+import com.ty.Model.StudentModel;
+import java.util.*;
+@Service
+public class StudentServiceImpl implements StudentService {
+
+	@Autowired
+	private StudentDao studentDao;
+	
+	public void save(StudentModel studentModel) {
+		
+		Student s=new Student();
+		s.setName(studentModel.getName());
+		s.setCourse(studentModel.getCourse());
+		
+		studentDao.save(s);
+		
+	}
+	
+	public List<Student> fetchAll(){
+		return studentDao.fetchAll();
+	}
+	
+	@Override
+    public void deleteById(int id) {
+        studentDao.deleteById(id);
+    }
+	
+	public Student fetchById(int id) {
+		return studentDao.fetchById(id);
+	}
+	
+	public void update(StudentModel studentModel) {
+	    Student student = studentDao.fetchById(studentModel.getId());
+	    student.setName(studentModel.getName());
+	    student.setCourse(studentModel.getCourse());
+	    studentDao.update(student);
+	}
+	
+}

@@ -1,0 +1,45 @@
+<%@ taglib prefix="form" uri="http://www.springframework.org/tags/form"%>
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+    pageEncoding="UTF-8"%>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Update Student</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <h2 class="text-center mb-4">Update Student</h2>
+
+            <form:form method="POST" action="updateStudent" modelAttribute="userReg">
+                <form:hidden path="id"/> <!-- hidden field to know which student to update -->
+
+                <div class="mb-3">
+                    <label class="form-label">Student Name:</label>
+                    <form:input path="name" cssClass="form-control"/>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Course:</label>
+                    <form:select path="course" cssClass="form-select">
+                        <form:option value="" label=""></form:option>
+                        <form:option value="JAVA" label="Java"></form:option>
+                        <form:option value="SQL" label="SQL"></form:option>
+                        <form:option value="JAVASCRIPT" label="JavaScript"></form:option>
+                        <form:option value="SPRING" label="Spring"></form:option>
+                    </form:select>
+                </div>
+
+                <input type="submit" class="btn btn-primary w-100" value="Update">
+            </form:form>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,53 @@
+package com.ty.Dao;
+
+import org.hibernate.Session;
+import org.hibernate.Transaction;
+import org.springframework.stereotype.Repository;
+
+import com.ty.Configuration.HibernateSessionFactory;
+import com.ty.Entity.Student;
+import java.util.*;
+@Repository
+public class StudentDaoImpl implements StudentDao {
+
+	public void save(Student student) {
+		Session session = HibernateSessionFactory.getFactory().openSession();
+		Transaction t = session.beginTransaction();
+		session.persist(student);
+		t.commit();
+		session.close();
+	}
+	
+	public List<Student> fetchAll(){
+		Session s=HibernateSessionFactory.getFactory().openSession();
+		List<Student> list = s.createQuery("from Student",Student.class).list();
+		return list;
+	}
+	
+	public void deleteById(int id) {
+	    Session session = HibernateSessionFactory.getFactory().openSession();
+	    Transaction t = session.beginTransaction();
+	    Student student = session.get(Student.class, id);
+	    if (student != null) {
+	        session.remove(student);
+	    }
+	    t.commit();
+	    session.close();
+	}
+	
+	public Student fetchById(int id) {
+	    Session session = HibernateSessionFactory.getFactory().openSession();
+	    Student student = session.get(Student.class, id);
+	    session.close();
+	    return student;
+	}
+	
+	public void update(Student student) {
+	    Session session = HibernateSessionFactory.getFactory().openSession();
+	    Transaction t = session.beginTransaction();
+	    session.merge(student);
+	    t.commit();
+	    session.close();
+	}
+
+}
